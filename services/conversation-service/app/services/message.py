@@ -39,10 +39,16 @@ class MessageService:
         offset: int,
     ):
         async with self.session.begin():
-            conversation = await self.conversation_repository.get_by_id(conversation_id)
+            conversation = await self.conversation_repository.get_by_id_for_update(conversation_id)
             
             if conversation is None:
                 raise HTTPException(status_code=404, detail="The dialogue not found")
+
+            if conversation.status != "active":
+                raise HTTPException(
+                    status_code=409,
+                    detail="Cannot send message to a closed conversation"
+                )
 
             messages = await self.message_repository.get_messages(
                 conversation_id=conversation_id,

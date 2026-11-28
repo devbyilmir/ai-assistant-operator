@@ -15,7 +15,6 @@ class ConversationRead(BaseModel):
     status: str
     created_at: datetime
     updated_at: datetime
-    messages: List[MessageRead] = Field(default_factory=list)
 
 
 class ConversationCreate(BaseModel):
@@ -23,3 +22,7 @@ class ConversationCreate(BaseModel):
 
     customer_id: UUID
     operator_id: UUID | None = None
+
+
+class ConversationDetail(ConversationRead):
+    messages: List[MessageRead] = Field(default_factory=list)

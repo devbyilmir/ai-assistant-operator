@@ -28,7 +28,8 @@ async def create_message(
 
 @router.get(
     "/{conversation_id}/messages",
-    response_model=list[MessageRead],
+    # response_model=list[MessageRead],
+    response_model=MessageRead,
     # status_code=201,
 )
 async def get_messages(

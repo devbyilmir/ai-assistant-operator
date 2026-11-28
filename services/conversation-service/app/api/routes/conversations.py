@@ -20,7 +20,7 @@ async def get_conversation(
 
 
 @router.patch("/{conversation_id}/close", response_model=ConversationRead)
-async def update_conversation(
+async def close_conversation(
     conversation_id: UUID,
     service: ConversationService = Depends(get_conversation_service),
 ):

@@ -24,7 +24,7 @@ class ConversationService:
 
         return result
 
-    async def close_conversation(self, conversation_id: UUID) -> None:
+    async def close_conversation(self, conversation_id: UUID):
         async with self.session.begin():
             conversation = await self.repository.get_by_id(conversation_id)
 

@@ -46,7 +46,7 @@ class ConversationRepository:
 
     async def update_status(
         self, conversation_id: UUID, status: str
-    ) -> Conversation | None:
+    ) -> Conversation:
         stmt = (
             update(Conversation)
             .where(Conversation.id == conversation_id)
